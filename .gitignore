@@ -1,0 +1,5 @@
+.DS_Store
+.vscode/
+*.zip
+KELLER_PROJECT_HANDOFF.md
+standalone-demo-*.html

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keller Jaipur | 17–20 Aug 2026 | Strong Foundations. Stronger Team.</title>
+<meta name="description" content="Your Keller Jaipur itinerary, hotel check-in and guide to the Pink City, 17–20 August 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#041633; --navy:#082a5c; --blue:#0f58b8; --sky:#6fb1ff;
+    --yellow:#ffc928; --yellow-2:#ffe07a; --rose:#e9826a; --rose-2:#f4b39f;
+    --paper:#f3f6fb; --card:#fff; --line:#d8e1ef; --text:#0c1f40; --mute:#5a6b8a;
+    --head:"Archivo","Arial Black",system-ui,sans-serif;
+    --body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{font-family:var(--body);color:var(--text);background:var(--paper);line-height:1.55;overflow-x:hidden}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+  h1,h2,h3{font-family:var(--head)}
+  .kick{font-family:var(--head);font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--blue);text-transform:uppercase}
+  h2{font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.02;letter-spacing:-.02em;margin:8px 0 12px}
+  .lead{color:var(--mute);max-width:58ch}
+
+  /* NAV */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;border-bottom:1px solid transparent;transition:.3s}
+  .nav.solid{background:rgba(4,22,51,.92);backdrop-filter:blur(12px);border-color:#1b3a73}
+  .nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .brand{font-family:var(--head);font-weight:900;letter-spacing:.24em;color:#fff;text-decoration:none;font-size:16px;display:flex;align-items:center;gap:10px}
+  .brand i{width:10px;height:22px;background:var(--yellow);transform:skewX(-14deg);display:block}
+  .nav nav{display:flex;gap:26px}
+  .nav nav a{color:#b9c9e8;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+  .nav nav a:hover,.nav nav a.act{color:#fff;border-color:var(--yellow)}
+  .bar{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--yellow),var(--rose))}
+  @media(max-width:620px){.nav nav{gap:14px}.nav nav a{font-size:13px}.brand{font-size:14px;letter-spacing:.16em}.b2,.nav nav a[href="#jaipur"],.nav nav a[href="#keller"]{display:none}}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:grid;align-items:center;padding:120px 0 80px;color:#fff;overflow:hidden;
+    background:radial-gradient(ellipse 70% 60% at 78% 40%,#1a63cf 0%,transparent 65%),linear-gradient(160deg,#041633,#082a5c 60%,#0b3a80)}
+  .jaali{position:absolute;inset:0;opacity:.13;pointer-events:none;
+    background:
+      radial-gradient(circle at 50% 50%,transparent 9px,#fff 10px 11px,transparent 12px) 0 0/48px 48px,
+      conic-gradient(from 45deg at 50% 50%,#fff 0 6%,transparent 0 25%,#fff 0 31%,transparent 0 50%,#fff 0 56%,transparent 0 75%,#fff 0 81%,transparent 0) 0 0/48px 48px}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hm{order:-1;max-width:340px;margin:0 auto}}
+  .tag{display:inline-block;padding:7px 16px;border:1.5px solid var(--yellow);color:var(--yellow);border-radius:99px;font-family:var(--head);font-weight:800;font-size:13px;letter-spacing:.2em}
+  .hero h1{font-size:clamp(46px,9.5vw,118px);font-weight:900;line-height:.9;letter-spacing:-.035em;margin:20px 0 16px}
+  .hero h1 em{font-style:normal;color:var(--yellow);display:block}
+  .hero p.sub{font-size:clamp(17px,2vw,21px);color:#c8d8f2;max-width:34ch}
+  .cd{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+  .cd div{min-width:78px;padding:12px 10px;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;backdrop-filter:blur(6px)}
+  .cd b{display:block;font-family:var(--head);font-size:34px;font-weight:900;line-height:1;color:var(--yellow)}
+  .cd span{font-size:12px;letter-spacing:.14em;color:#b9c9e8}
+  .cdmsg{margin-top:30px;font-family:var(--head);font-weight:800;font-size:20px;color:var(--yellow-2)}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{font:inherit;font-weight:700;border:0;cursor:pointer;text-decoration:none;padding:14px 28px;border-radius:99px;transition:transform .2s,box-shadow .2s;display:inline-block}
+  .btn:hover{transform:translateY(-3px)}
+  .btn.y{background:var(--yellow);color:#241a00;box-shadow:0 10px 28px rgba(255,201,40,.35)}
+  .btn.o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  .btn.b{background:var(--blue);color:#fff}
+  .hm{position:relative}
+  .hm svg{width:100%;height:auto;display:block;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
+  .sun{animation:bob 6s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-8px)}}
+  .strip{position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--yellow) 0 40px,var(--blue) 40px 80px,var(--rose) 80px 120px)}
+
+  /* SECTIONS */
+  section{padding:88px 0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 26px}
+  .chip{font:inherit;font-size:14px;font-weight:600;color:var(--mute);background:var(--card);border:1.5px solid var(--line);padding:8px 16px;border-radius:99px;cursor:pointer;transition:.2s}
+  .chip:hover{border-color:var(--blue);color:var(--blue)}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .days{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+  @media(max-width:760px){.days{grid-template-columns:repeat(2,1fr)}}
+  .day{font:inherit;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px 18px 8px 8px;padding:14px 16px;cursor:pointer;transition:.25s;position:relative;overflow:hidden}
+  .day:hover{transform:translateY(-4px);border-color:var(--blue)}
+  .day small{font-family:var(--head);font-weight:800;letter-spacing:.14em;color:var(--blue);font-size:12px}
+  .day b{display:block;font-family:var(--head);font-size:22px;font-weight:900;line-height:1.1;margin-top:2px}
+  .day span{font-size:13px;color:var(--mute)}
+  .day.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .day.on small{color:var(--yellow)}.day.on span{color:#b9c9e8}
+  .day i{position:absolute;left:0;bottom:0;height:4px;background:var(--yellow);width:var(--w,0%);transition:width .5s}
+
+  .layout{display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:start}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}}
+  .dayhead{margin-bottom:18px}
+  .dayhead h3{font-size:28px;font-weight:900;letter-spacing:-.01em}
+  .dayhead p{color:var(--mute)}
+  .tl{position:relative;padding-left:36px}
+  .tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;border-radius:3px;background:repeating-linear-gradient(var(--blue) 0 10px,transparent 10px 16px)}
+  .card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:15px 18px;margin-bottom:12px;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .card:hover{transform:translateX(5px);border-color:var(--blue);box-shadow:0 10px 26px rgba(8,42,92,.1)}
+  .card::before{content:"";position:absolute;left:-33px;top:20px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--c,var(--blue))}
+  .card.done::before{background:var(--blue);border-color:var(--blue)}
+  .card.done .t{text-decoration:line-through;opacity:.5}
+  .card.live{border:2.5px solid var(--yellow);box-shadow:0 0 0 5px rgba(255,201,40,.22),0 14px 30px rgba(8,42,92,.14)}
+  .card.live::before{background:var(--yellow);border-color:var(--navy);animation:ping 1.6s infinite}
+  .card.live::after{content:"HAPPENING NOW";position:absolute;top:-12px;right:16px;background:var(--yellow);color:#241a00;font-family:var(--head);font-size:11px;font-weight:900;letter-spacing:.14em;padding:3px 12px;border-radius:99px}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,201,40,.8)}100%{box-shadow:0 0 0 14px transparent}}
+  .row{display:flex;gap:14px;align-items:center}
+  .ic{flex:none;width:44px;height:44px;border-radius:12px 12px 4px 4px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--c) 14%,#fff)}
+  .t{font-size:17px;font-weight:700;line-height:1.3}
+  .ct{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--c);text-transform:uppercase}
+  .more{max-height:0;overflow:hidden;color:var(--mute);font-size:15px;transition:max-height .3s,margin .3s}
+  .card.open .more{max-height:150px;margin-top:12px}
+  .mk{margin-top:10px;font:inherit;font-weight:700;font-size:13px;color:#fff;background:var(--navy);border:0;padding:8px 18px;border-radius:99px;cursor:pointer}
+  .mk:hover{background:var(--blue)}
+  .card.hide{display:none}
+  [data-c=travel]{--c:#0f58b8}[data-c=conf]{--c:#082a5c}[data-c=food]{--c:#d9770a}[data-c=fun]{--c:#d4543c}[data-c=sight]{--c:#0f9d84}[data-c=rest]{--c:#6b5bd2}
+
+  aside{position:sticky;top:84px;display:grid;gap:16px}
+  .box{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px}
+  .box h4{font-family:var(--head);font-size:12px;letter-spacing:.2em;color:var(--mute);margin-bottom:12px}
+  .depth{display:flex;gap:18px;align-items:stretch}
+  .shaft{position:relative;width:42px;min-height:170px;border-radius:8px;background:repeating-linear-gradient(#e7edf8 0 10px,#d3ddf0 10px 11px);overflow:hidden;border:1.5px solid var(--line)}
+  .shaft i{position:absolute;left:0;right:0;top:0;height:var(--h,0%);background:linear-gradient(var(--sky),var(--blue) 70%,var(--navy));transition:height .7s cubic-bezier(.3,1.2,.4,1)}
+  .shaft i::after{content:"";position:absolute;left:50%;bottom:-6px;width:0;height:0;transform:translateX(-50%);border:10px solid transparent;border-top:14px solid var(--yellow)}
+  .dnum b{font-family:var(--head);font-size:44px;font-weight:900;line-height:1;color:var(--navy)}
+  .dnum span{font-size:13px;color:var(--mute);display:block}
+  .dnum p{margin-top:10px;font-size:14px;color:var(--mute)}
+  .nowt{font-family:var(--head);font-size:20px;font-weight:800;line-height:1.25}
+  .nxt{font-size:14px;color:var(--mute);margin:8px 0 12px}
+
+  /* JAIPUR */
+  .pink{background:linear-gradient(160deg,var(--ink),var(--navy));color:#fff;position:relative;overflow:hidden}
+  .pink .kick{color:var(--yellow)}.pink .lead{color:#b9c9e8}
+  .pink .jaali{opacity:.07}
+  .lm{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px;position:relative}
+  .arch{font:inherit;color:inherit;text-align:left;cursor:pointer;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
+    border-radius:999px 999px 18px 18px;padding:46px 24px 24px;transition:.3s;position:relative;min-height:230px}
+  .arch:hover{transform:translateY(-8px);background:rgba(255,201,40,.1);border-color:var(--yellow)}
+  .arch .n{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-family:var(--head);font-weight:900;color:var(--yellow);font-size:13px;letter-spacing:.2em}
+  .arch h3{font-size:24px;font-weight:900;margin-top:20px;text-align:center}
+  .arch .when{display:block;text-align:center;color:var(--rose-2);font-size:13px;font-weight:700;letter-spacing:.08em;margin:2px 0 8px}
+  .arch p{font-size:15px;color:#cbd9f2;max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .4s}
+  .arch.on p{max-height:200px;opacity:1}
+  .arch .hint{display:block;text-align:center;font-size:12px;color:#8fa6cf}
+  .arch.on .hint{display:none}
+
+  /* KELLER */
+  .kfam{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;margin-top:30px}
+  .acc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+  .acc button{width:100%;text-align:left;font:inherit;background:none;border:0;padding:18px 20px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  .acc b{font-family:var(--head);font-size:19px;font-weight:800}
+  .acc em{font-style:normal;color:var(--blue);font-size:24px;font-weight:700;transition:transform .3s}
+  .acc div{max-height:0;overflow:hidden;padding:0 20px;color:var(--mute);transition:max-height .35s,padding .35s}
+  .acc.on div{max-height:160px;padding:0 20px 18px}.acc.on em{transform:rotate(45deg)}
+  .acc.on{border-color:var(--yellow);box-shadow:0 10px 26px rgba(8,42,92,.1)}
+  .india{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:22px;overflow:hidden;border:1.5px solid var(--line)}
+  @media(max-width:780px){.india{grid-template-columns:1fr}}
+  .india>div{padding:34px}
+  .india .l{background:var(--yellow);color:#241a00}.india .l h3{font-size:30px;font-weight:900;line-height:1.05}
+  .india .r{background:var(--card)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:20px}
+  .stats b{display:block;font-family:var(--head);font-size:38px;font-weight:900;color:var(--navy);line-height:1}
+  .stats span{font-size:13px;color:var(--mute)}
+  .quiz{background:var(--navy);color:#fff;border-radius:22px;padding:34px;margin-top:30px}
+  .quiz h3{font-size:26px;font-weight:900}
+  .qq{margin-top:18px;font-size:18px;font-weight:600}
+  .opts{display:grid;gap:10px;margin-top:14px;max-width:520px}
+  .opts button{font:inherit;text-align:left;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);padding:13px 16px;border-radius:12px;cursor:pointer;transition:.2s}
+  .opts button:hover:not(:disabled){border-color:var(--yellow)}
+  .opts .ok{background:#12805c;border-color:#12805c}.opts .no{background:#a63a3a;border-color:#a63a3a}
+  .fb{margin-top:12px;color:var(--yellow-2);min-height:24px}
+
+  /* CHECK-IN */
+  .ci{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:start}
+  @media(max-width:900px){.ci{grid-template-columns:1fr}}
+  .steps{display:flex;gap:8px;margin:18px 0 6px}
+  .steps i{flex:1;height:6px;border-radius:6px;background:var(--line);transition:.4s}
+  .steps i.on{background:linear-gradient(90deg,var(--blue),var(--yellow))}
+  form{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 20px 50px rgba(8,42,92,.08)}
+  .pane{display:none}.pane.on{display:block;animation:in .4s}
+  @keyframes in{from{opacity:0;transform:translateX(16px)}}
+  .pane h3{font-size:22px;font-weight:900;margin-bottom:4px}
+  .pane>p{color:var(--mute);font-size:14px;margin-bottom:6px}
+  label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+  input,select,textarea{width:100%;font:inherit;color:var(--text);background:#f7f9fd;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:.2s}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(15,88,184,.12)}
+  textarea{min-height:84px;resize:vertical}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.g2{grid-template-columns:1fr}}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px}
+  .chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--blue)}
+  .nav2{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+  .err{color:#b3261e;font-size:14px;font-weight:600;min-height:20px;margin-top:10px}
+  .pass{display:none;position:relative;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:22px;padding:30px;overflow:hidden}
+  .pass.show{display:block;animation:in .6s}
+  .pass::before{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:var(--yellow);opacity:.18}
+  .pass h3{font-size:30px;font-weight:900}
+  .pass .ref{font-family:var(--head);font-weight:900;font-size:34px;letter-spacing:.12em;color:var(--yellow);margin:6px 0 14px}
+  .pass dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;border-top:2px dashed rgba(255,255,255,.35);padding-top:16px}
+  .pass dt{font-size:12px;letter-spacing:.14em;color:#b9c9e8}.pass dd{font-weight:700}
+  .pass .cta{margin-top:20px}
+  .side-note{margin-top:20px;padding:16px 18px;border-left:5px solid var(--yellow);background:#fff;border-radius:0 14px 14px 0;font-size:14px;color:var(--mute)}
+
+  .join{background:linear-gradient(160deg,var(--ink),var(--navy));color:#fff}
+  .join .kick{color:var(--yellow)}.join .lead{color:#b9c9e8}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+  .join form{box-shadow:none;color:var(--text)}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .pill{margin:0;font-weight:600}.pill input{position:absolute;opacity:0;width:0}
+  .pill span{display:inline-block;padding:9px 16px;border:1.5px solid var(--line);border-radius:99px;cursor:pointer;background:#f7f9fd;transition:.2s}
+  .pill input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+  .pill input:focus-visible+span{outline:3px solid var(--yellow)}
+  .rate{display:flex;gap:8px}.rate label{margin:0}.rate input{position:absolute;opacity:0;width:0}
+  .rate span{display:grid;place-items:center;width:48px;height:48px;border:1.5px solid var(--line);border-radius:12px;font-weight:800;cursor:pointer;background:#f7f9fd}
+  .rate input:checked+span{background:var(--yellow);border-color:var(--yellow);color:#241a00}
+  .rate input:focus-visible+span{outline:3px solid var(--blue)}
+  .hp{position:absolute;left:-9999px}
+  .err.ok{color:#12805c;font-weight:700}
+  footer{background:var(--ink);color:#b9c9e8;text-align:center;padding:60px 22px}
+  footer b{display:block;font-family:var(--head);font-size:clamp(22px,4vw,34px);color:#fff;font-weight:900;margin-bottom:8px}
+  footer em{font-style:normal;color:var(--yellow)}
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media print{.nav,.hero,.pink,.cta,.nav2,form{display:none!important}.pass{display:block!important;color:#000;background:#fff;border:2px solid #000}.pass *{color:#000!important}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>KELLER<span class="b2"> · JAIPUR</span></a>
+    <nav><a href="#itinerary">Itinerary</a><a href="#jaipur">Jaipur</a><a href="#keller">Keller</a><a href="#checkin">Check-in</a><a href="#join">Join in</a></nav>
+  </div>
+  <div class="bar" id="bar"></div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="jaali"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag">17 – 20 AUGUST 2026 · THE PINK CITY</span>
+      <h1>Keller<em>Jaipur.</em></h1>
+      <p class="sub">Strong foundations. Stronger team. Four days of conference, cricket, pool party and a royal city tour.</p>
+      <div id="cdWrap"></div>
+      <div class="cta"><a class="btn y" href="#itinerary">See the itinerary</a><a class="btn o" href="#checkin">Hotel check-in</a></div>
+    </div>
+    <div class="hm" aria-hidden="true">
+      <svg viewBox="0 0 320 380">
+        <defs>
+          <linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4b39f"/><stop offset="1" stop-color="#d4543c"/></linearGradient>
+          <pattern id="wn" width="14" height="16" patternUnits="userSpaceOnUse"><path d="M3 15V8a4 4 0 0 1 8 0v7z" fill="#7a2e22" opacity=".85"/></pattern>
+        </defs>
+        <circle class="sun" cx="160" cy="130" r="118" fill="#ffc928" opacity=".95"/>
+        <g>
+          <path d="M120 40q0-26 40-26t40 26v28h-80z" fill="url(#rs)"/>
+          <rect x="100" y="66" width="120" height="58" fill="url(#rs)"/>
+          <rect x="76" y="122" width="168" height="62" fill="url(#rs)"/>
+          <rect x="48" y="182" width="224" height="70" fill="url(#rs)"/>
+          <rect x="20" y="250" width="280" height="96" fill="url(#rs)"/>
+          <path d="M120 66q0-26 40-26t40 26z" fill="none"/>
+          <g fill="url(#wn)"><rect x="104" y="70" width="112" height="50"/><rect x="80" y="126" width="160" height="54"/><rect x="52" y="186" width="216" height="62"/><rect x="24" y="254" width="272" height="88"/><rect x="124" y="44" width="72" height="20"/></g>
+          <g fill="#c9482f"><path d="M104 66q0-14 14-14t14 14z"/><path d="M188 66q0-14 14-14t14 14z"/><path d="M80 122q0-14 14-14t14 14z"/><path d="M212 122q0-14 14-14t14 14z"/></g>
+          <path d="M138 346v-36q0-22 22-22t22 22v36z" fill="#7a2e22"/>
+        </g>
+        <rect x="0" y="346" width="320" height="34" fill="#06214a"/>
+      </svg>
+    </div>
+  </div>
+  <div class="strip"></div>
+</div>
+
+<!-- ITINERARY -->
+<section id="itinerary">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kick">The programme</span>
+      <h2>Four days. One foundation.</h2>
+      <p class="lead">Tap a moment for details. Hit <b>Mark complete</b> and the spotlight drops to the next one, while the foundation gets deeper.</p>
+    </div>
+    <div class="days" id="days"></div>
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="all">All</button><button class="chip" data-f="travel">✈️ Travel</button><button class="chip" data-f="conf">🎤 Conference</button>
+      <button class="chip" data-f="food">🍽️ Food</button><button class="chip" data-f="fun">🏊 Fun &amp; Games</button><button class="chip" data-f="sight">🏰 Sightseeing</button><button class="chip" data-f="rest">🛎️ Hotel &amp; Rest</button>
+    </div>
+    <div class="layout">
+      <div>
+        <div class="dayhead" id="dayhead"></div>
+        <div class="tl" id="tl"></div>
+      </div>
+      <aside>
+        <div class="box"><h4>FOUNDATION DEPTH</h4>
+          <div class="depth"><div class="shaft" id="shaft"><i></i></div>
+            <div class="dnum"><b id="dm">0 m</b><span>of 30 m bored</span><p id="dmsg"></p></div></div></div>
+        <div class="box"><h4>HAPPENING NOW</h4><div class="nowt" id="nowT"></div><p class="nxt" id="nxt"></p><button class="btn b" id="jump" style="padding:10px 20px;font-size:14px">Jump to it</button></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- JAIPUR -->
+<section class="pink" id="jaipur">
+  <div class="jaali"></div>
+  <div class="wrap">
+    <div class="rv"><span class="kick">The destination</span>
+      <h2>Welcome to the Pink City</h2>
+      <p class="lead">Jaipur was founded in 1727 by Maharaja Sawai Jai Singh II and is the capital of Rajasthan. On Day 4 you will walk through four of its icons.</p></div>
+    <div class="lm" id="lm"></div>
+  </div>
+</section>
+
+<!-- KELLER -->
+<section id="keller">
+  <div class="wrap">
+    <div class="rv"><span class="kick">Built on Keller</span>
+      <h2>Global strength, local focus</h2>
+      <p class="lead">Keller is a leading geotechnical specialist contractor: piling, ground improvement, grouting, earth retention and monitoring. Here is how each discipline shows up in our four days.</p></div>
+    <div class="kfam" id="kfam"></div>
+
+    <div class="india rv">
+      <div class="l"><span class="kick" style="color:#241a00">Keller in India</span><h3>Building the world’s largest clean energy park</h3></div>
+      <div class="r"><p style="color:var(--mute)">Keller’s project at the renewable energy plant at Khadva, Gujarat, used vibro stone columns to deliver bearing capacity and settlement control. Proof that strong foundations power big things.</p>
+        <div class="stats">
+          <div><b data-n="4">0</b><span>Days in Jaipur</span></div>
+          <div><b id="momN" data-n="35">0</b><span>Moments planned</span></div>
+          <div><b data-n="6">0</b><span>Technique families</span></div>
+        </div></div>
+    </div>
+
+    <div class="quiz rv">
+      <span class="kick" style="color:var(--yellow)">Ground check</span>
+      <h3>How well do you know your techniques?</h3>
+      <div id="qz"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECK-IN -->
+<section id="checkin" style="background:#e9eff8">
+  <div class="wrap">
+    <div class="ci">
+      <div class="rv">
+        <span class="kick">Hotel check-in</span>
+        <h2>Skip the queue.<br>Check in now.</h2>
+        <p class="lead">Share your arrival details before you fly so the hotel can have your room and welcome ready when you land on 17 August.</p>
+        <div class="side-note"><b>Privacy:</b> we do not ask for passport or ID numbers. Please carry a valid photo ID, as Indian hotels require it at the desk. Foreign nationals should bring their passport and visa.</div>
+      </div>
+      <div>
+        <form id="form" novalidate>
+          <div class="steps"><i class="on"></i><i></i><i></i></div>
+          <div class="pane on" data-s="0">
+            <h3>1 · About you</h3><p>As it appears on your ID.</p>
+            <label for="name">Full name</label><input id="name" name="Full name" required autocomplete="name" maxlength="80">
+            <div class="g2"><div><label for="email">Work email</label><input id="email" name="Email" type="email" required autocomplete="email" maxlength="120"></div>
+              <div><label for="phone">Mobile (with country code)</label><input id="phone" name="Mobile" type="tel" required placeholder="+91 98xxx xxxxx" maxlength="20"></div></div>
+            <div class="g2"><div><label for="office">Keller office / country</label><input id="office" name="Office" required maxlength="60"></div>
+              <div><label for="role">Designation</label><input id="role" name="Designation" maxlength="60"></div></div>
+          </div>
+          <div class="pane" data-s="1">
+            <h3>2 · Your arrival</h3><p>Helps the driver and the hotel plan your welcome.</p>
+            <div class="g2"><div><label for="flt">Arrival flight number</label><input id="flt" name="Arrival flight" required placeholder="e.g. 6E 2023" maxlength="12"></div>
+              <div><label for="eta">Landing time at Jaipur</label><input id="eta" name="Landing time" type="time" required></div></div>
+            <div class="g2"><div><label for="arr">Arrival date</label><select id="arr" name="Arrival date"><option>17 Aug 2026</option><option>16 Aug 2026</option><option>18 Aug 2026</option></select></div>
+              <div><label for="dep">Departure flight (20 Aug)</label><input id="dep" name="Departure flight" placeholder="Flight no. and time" maxlength="40"></div></div>
+            <label for="idt">Photo ID you will carry</label>
+            <select id="idt" name="ID to carry" required><option value="">Select…</option><option>Passport</option><option>Aadhaar</option><option>Driving licence</option><option>Voter ID</option><option>Other government photo ID</option></select>
+          </div>
+          <div class="pane" data-s="2">
+            <h3>3 · Your stay</h3><p>Almost done.</p>
+            <div class="g2"><div><label for="room">Room preference</label><select id="room" name="Room"><option>Twin beds</option><option>King bed</option><option>No preference</option></select></div>
+              <div><label for="diet">Meal preference</label><select id="diet" name="Diet"><option>Vegetarian</option><option>Non-vegetarian</option><option>Jain</option><option>Vegan</option><option>Halal</option><option>No preference</option></select></div></div>
+            <label for="spec">Allergies or special requests</label><textarea id="spec" name="Special requests" maxlength="300"></textarea>
+            <div class="g2"><div><label for="ecn">Emergency contact name</label><input id="ecn" name="Emergency contact" required maxlength="80"></div>
+              <div><label for="ecp">Emergency contact phone</label><input id="ecp" name="Emergency phone" type="tel" required maxlength="20"></div></div>
+            <label class="chk" style="margin-top:18px"><input type="checkbox" id="ok" required><span>I agree to share these details with the hotel and the Keller organisers for check-in and event planning.</span></label>
+          </div>
+          <p class="err" id="err" role="alert"></p>
+          <div class="nav2"><button type="button" class="btn o" id="back" style="color:var(--text);border-color:var(--line);visibility:hidden">Back</button><button type="button" class="btn y" id="next">Continue</button></div>
+        </form>
+        <div class="pass" id="pass" aria-live="polite">
+          <h3>You’re checked in. See you in Jaipur.</h3>
+          <div class="ref" id="ref"></div>
+          <dl id="pd"></dl>
+          <div class="cta"><button class="btn y" id="dl">Download my details</button><button class="btn o" onclick="print()">Print pass</button><button class="btn o" id="again">Edit</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- JOIN IN -->
+<section class="join" id="join">
+  <div class="wrap">
+    <div class="rv"><span class="kick">Guest tools</span>
+      <h2>Pick your play. Tell us how it went.</h2>
+      <p class="lead">Sign up for the pool party, yoga and the evening sports so the team can plan equipment and teams. After the trip, share your feedback in under a minute.</p></div>
+    <div class="two">
+      <form id="actForm" novalidate>
+        <div class="pane on"><h3>Join the games</h3><p>Choose everything you fancy.</p>
+          <label for="a_name">Full name</label><input id="a_name" name="name" required maxlength="80" autocomplete="name">
+          <label for="a_email">Work email</label><input id="a_email" name="email" type="email" required maxlength="120" autocomplete="email">
+          <label>I’m in for…</label>
+          <div class="pills">
+            <label class="pill"><input type="checkbox" name="c" value="Pool party"><span>🏊 Pool party</span></label>
+            <label class="pill"><input type="checkbox" name="c" value="Morning yoga"><span>🧘 Morning yoga</span></label>
+            <label class="pill"><input type="checkbox" name="c" value="Cricket"><span>🏏 Cricket</span></label>
+            <label class="pill"><input type="checkbox" name="c" value="Volleyball"><span>🏐 Volleyball</span></label>
+            <label class="pill"><input type="checkbox" name="c" value="Badminton"><span>🏸 Badminton</span></label>
+            <label class="pill"><input type="checkbox" name="c" value="Cheering from the sidelines"><span>📣 Cheering</span></label>
+          </div>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="err" role="status"></p>
+          <div class="nav2"><span></span><button class="btn y" type="submit">Count me in</button></div></div>
+      </form>
+      <form id="fbForm" novalidate>
+        <div class="pane on"><h3>Share feedback</h3><p>Anonymous. Honest. Helpful.</p>
+          <label>How was Keller Jaipur?</label>
+          <div class="rate" role="radiogroup" aria-label="Rating 1 to 5"><label><input type="radio" name="rating" value="1"><span>1</span></label><label><input type="radio" name="rating" value="2"><span>2</span></label><label><input type="radio" name="rating" value="3"><span>3</span></label><label><input type="radio" name="rating" value="4"><span>4</span></label><label><input type="radio" name="rating" value="5"><span>5</span></label></div>
+          <label for="f_best">What worked best?</label><textarea id="f_best" name="best" maxlength="500"></textarea>
+          <label for="f_imp">What should we improve?</label><textarea id="f_imp" name="improve" maxlength="500"></textarea>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="err" role="status"></p>
+          <div class="nav2"><span></span><button class="btn y" type="submit">Send feedback</button></div></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><b>Strong foundations. <em>Stronger team.</em></b>Keller Jaipur · 17–20 August 2026</footer>
+
+<script>
+/* ===== CONFIG ===== */
+const EVENT_START="2026-08-17T00:00:00+05:30", EVENT_END="2026-08-21T00:00:00+05:30";
+const SUPABASE_URL="https://YOUR-PROJECT.supabase.co";
+const SUPABASE_ANON="YOUR-ANON-PUBLIC-KEY";   // anon key is safe in the browser; Row Level Security protects the data
+/* ================== */
+
+const CAT={travel:["✈️","Travel"],conf:["🎤","Conference"],food:["🍽️","Food"],fun:["🏊","Fun & Games"],sight:["🏰","Sightseeing"],rest:["🛎️","Hotel & Rest"]};
+const DET={travel:"Sit back. Your Keller team has the logistics covered.",conf:"Phones down, ideas up. Bring your questions and your sharpest thinking.",food:"Fuel up and catch up with colleagues from across the group.",fun:"Leave the hard hats at home. Play to win and cheer louder.",sight:"Camera ready. Wear comfortable shoes and bring water and sunscreen.",rest:"Take a breath. You will want the energy later."};
+const DAYS=[
+{d:"17",m:"Aug",w:"Mon",n:"Site mobilisation",tag:"Land. Greet. Celebrate.",it:[
+ ["Arrival at the Jaipur airport","travel"],["Meet & greet with the tour guide","travel"],
+ ["Cinematic transfer to the hotel through the vibrant city of Jaipur","travel","Windows down in spirit: the Pink City unfolds around you on the way in."],
+ ["Warm Rajasthani traditional welcome","fun","Expect music, tilak and Rajasthani hospitality at the door."],
+ ["Lunch at the hotel restaurant","food"],["Check in at the hotel","rest"],["Proceed to the banquet for the conference","conf"],["Hi-Tea","food"],
+ ["Free time for rest and leisure","rest"],
+ ["Pool party: change into your swimwear, it is about to begin!","fun","Splash, music and the first big team moment of the trip."],
+ ["Welcome dinner","food","The whole group at one table for the first time."],["Overnight stay","rest"]]},
+{d:"18",m:"Aug",w:"Tue",n:"Ground improvement",tag:"Learn. Play. Feast.",it:[
+ ["Rejuvenate with the calm of yoga","fun","Start slow, stretch out and set the tone for a big day."],["Breakfast at the hotel coffee shop","food"],
+ ["Proceed to the banquet for the conference","conf"],["Lunch at the hotel restaurant","food"],["Conference continues","conf"],
+ ["Evening cricket, volleyball and badminton","fun","Pick your sport, pick your team and settle the score."],
+ ["Dinner at the classic restaurant, Jaipur Ri Dhani","food","Rajasthani village-style dining under the evening sky."],["Overnight stay","rest"]]},
+{d:"19",m:"Aug",w:"Wed",n:"Peak load test",tag:"Full day. Full gala.",it:[
+ ["Breakfast at the hotel coffee shop","food"],["Proceed to the banquet for the full-day conference","conf"],["Lunch at the hotel restaurant","food"],
+ ["Conference continues","conf"],["Hi-Tea with snacks","food"],["Evening cricket, volleyball and badminton","fun","Rematch time. Bragging rights are on the line."],
+ ["Get ready for the most awaited Gala night","fun","Dress up. This is the night everyone has been waiting for."],["Overnight stay","rest"]]},
+{d:"20",m:"Aug",w:"Thu",n:"Handover",tag:"The royal city tour.",it:[
+ ["Breakfast at the hotel coffee shop","food"],["Check out from the hotel","rest"],
+ ["City tour: Amber Fort & Jal Mahal","sight","Hilltop fort-palace first, then the Water Palace floating on Man Sagar Lake."],
+ ["Lunch at Raj Rasa","food"],
+ ["Sightseeing continues: City Palace & Hawa Mahal","sight","Royal courtyards, then the honeycomb facade of the Palace of Winds."],
+ ["Free time for shopping at the local market","sight","Block prints, jewellery, blue pottery and juttis. Bargain with a smile."],
+ ["Drop-off at the airport for your return journey","travel"]]}];
+DAYS.forEach((d,di)=>d.it.forEach((x,i)=>{x.id=di+"-"+i}));
+const ALL=DAYS.flatMap(d=>d.it);
+const LM=[["01","Amber Fort","Day 4 · Morning","A 16th-century hilltop fort-palace in red sandstone and marble, part of the UNESCO-listed Hill Forts of Rajasthan."],
+["02","Jal Mahal","Day 4 · Morning","The Water Palace sits in the middle of Man Sagar Lake, so it looks like it floats."],
+["03","City Palace","Day 4 · Afternoon","The royal complex of Jaipur’s maharajas, part museum and still partly a royal residence."],
+["04","Hawa Mahal","Day 4 · Afternoon","The Palace of Winds, built in 1799, has 953 small windows that let royal women watch street life unseen."]];
+const KF=[["Ground improvement","Strengthen what is already there. That is your day-2 conference: upgrade the team you have."],
+["Grouting","Fill the gaps. Every cricket and volleyball partnership closes a few."],
+["Deep foundations","Go deeper than the surface. Day 3 is the full-day deep dive."],
+["Earth retention","Hold the line. The gala night keeps spirits high and everyone together."],
+["Marine","Calm waters, big structures. Jal Mahal on Day 4 is our marine moment."],
+["Instrumentation & monitoring","Measure what matters. The foundation-depth gauge tracks your progress here."]];
+const QZ=[["Which technique uses a vibrating probe to densify loose granular soil?",["Jet grouting","Vibro compaction","Micropiles"],1],
+["CFA (auger cast) piles are installed using…",["a continuous flight auger","a driven precast section","helical blades screwed in"],0],
+["Jet grouting works by…",["dropping a heavy weight","using high-pressure jets to mix soil with grout","vibrating sheet piles"],1]];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let day=0,filter="all";const done=new Set();
+
+function liveIdx(){return ALL.findIndex(x=>!done.has(x.id))}
+function render(){
+  $("#days").innerHTML=DAYS.map((d,i)=>{const p=Math.round(d.it.filter(x=>done.has(x.id)).length/d.it.length*100);
+    return `<button class="day${i===day?" on":""}" data-i="${i}" style="--w:${p}%"><small>DAY ${i+1}</small><b>${d.d} ${d.m}</b><span>${d.w} · ${d.n}</span><i></i></button>`}).join("");
+  const D=DAYS[day];
+  $("#dayhead").innerHTML=`<h3>Day ${day+1}: ${D.tag}</h3><p>${D.d} August 2026 · ${D.n}</p>`;
+  $("#tl").innerHTML=D.it.map(x=>`<article class="card${done.has(x.id)?" done":""}" data-c="${x[1]}" data-id="${x.id}">
+    <div class="row"><div class="ic">${CAT[x[1]][0]}</div><div><div class="ct">${CAT[x[1]][1]}</div><div class="t">${x[0]}</div></div></div>
+    <div class="more">${x[2]||DET[x[1]]}<br><button class="mk">${done.has(x.id)?"Undo":"Mark complete"}</button></div></article>`).join("");
+  applyFilter();status();
+}
+function applyFilter(){$$(".card").forEach(c=>c.classList.toggle("hide",filter!=="all"&&c.dataset.c!==filter))}
+function status(){
+  const p=done.size/ALL.length,m=Math.round(p*30);
+  $("#shaft").style.setProperty("--h",(p*100)+"%");$("#dm").textContent=m+" m";
+  $("#dmsg").textContent=p===0?"Mark moments complete to start drilling.":p<.5?"Piling up nicely.":p<1?"Deep into it now.":"Full depth. Strong foundations.";
+  const li=liveIdx(),cur=ALL[li],nx=ALL[li+1];
+  $$(".card").forEach(c=>c.classList.toggle("live",cur&&c.dataset.id===cur.id));
+  $("#nowT").textContent=cur?cur[0]:"Everything complete. What a trip!";
+  $("#nxt").textContent=cur?(nx?"Up next: "+nx[0]:"This is the final moment."):"See you at the next one.";
+  $("#jump").style.display=cur?"":"none";
+  $$(".day").forEach((b,i)=>b.style.setProperty("--w",Math.round(DAYS[i].it.filter(x=>done.has(x.id)).length/DAYS[i].it.length*100)+"%"));
+}
+$("#tl").addEventListener("click",e=>{
+  const c=e.target.closest(".card");if(!c)return;
+  if(e.target.classList.contains("mk")){
+    const id=c.dataset.id;done.has(id)?done.delete(id):done.add(id);
+    c.classList.toggle("done",done.has(id));c.classList.remove("open");e.target.textContent=done.has(id)?"Undo":"Mark complete";status();
+    const cur=ALL[liveIdx()];
+    if(cur&&+cur.id.split("-")[0]!==day){day=+cur.id.split("-")[0];render()}
+    const l=$(".card.live");if(l)l.scrollIntoView({behavior:"smooth",block:"nearest"});
+    return;
+  }
+  c.classList.toggle("open");
+});
+$("#days").onclick=e=>{const b=e.target.closest(".day");if(b){day=+b.dataset.i;render()}};
+$("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;$$(".chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");filter=b.dataset.f;applyFilter()};
+$("#jump").onclick=()=>{const cur=ALL[liveIdx()];if(!cur)return;day=+cur.id.split("-")[0];render();$(".card.live").scrollIntoView({behavior:"smooth",block:"center"})};
+
+/* Jaipur */
+$("#lm").innerHTML=LM.map(l=>`<button class="arch"><span class="n">${l[0]}</span><h3>${l[1]}</h3><span class="when">${l[2]}</span><span class="hint">Tap to explore</span><p>${l[3]}</p></button>`).join("");
+$("#lm").onclick=e=>{const a=e.target.closest(".arch");if(a)a.classList.toggle("on")};
+/* Keller accordions */
+$("#kfam").innerHTML=KF.map(k=>`<div class="acc"><button aria-expanded="false"><b>${k[0]}</b><em>+</em></button><div>${k[1]}</div></div>`).join("");
+$("#kfam").onclick=e=>{const b=e.target.closest(".acc button");if(!b)return;const a=b.parentElement;a.classList.toggle("on");b.setAttribute("aria-expanded",a.classList.contains("on"))};
+/* Quiz */
+let qi=0,score=0;
+function quiz(){
+  const q=QZ[qi];
+  if(!q){$("#qz").innerHTML=`<p class="qq">You scored ${score} / ${QZ.length}. ${score===QZ.length?"Foundation expert!":"Solid ground. Try again?"}</p><button class="btn y" id="qr" style="margin-top:16px">Play again</button>`;$("#qr").onclick=()=>{qi=0;score=0;quiz()};return}
+  $("#qz").innerHTML=`<p class="qq">${qi+1}. ${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button data-i="${i}">${o}</button>`).join("")}</div><p class="fb"></p>`;
+  $$(".opts button").forEach(b=>b.onclick=()=>{
+    const ok=+b.dataset.i===q[2];if(ok)score++;
+    $$(".opts button").forEach(x=>{x.disabled=true;if(+x.dataset.i===q[2])x.classList.add("ok")});
+    if(!ok)b.classList.add("no");
+    $(".fb").textContent=ok?"Spot on.":"Not quite. The right answer is highlighted.";
+    setTimeout(()=>{qi++;quiz()},1400);
+  });
+}
+quiz();
+
+/* Countdown / live state */
+function tick(){
+  const now=Date.now(),s=new Date(EVENT_START).getTime(),e=new Date(EVENT_END).getTime(),w=$("#cdWrap");
+  if(now<s){const t=Math.floor((s-now)/1000),v=[["DAYS",Math.floor(t/86400)],["HRS",Math.floor(t%86400/3600)],["MIN",Math.floor(t%3600/60)],["SEC",t%60]];
+    w.innerHTML='<div class="cd">'+v.map(x=>`<div><b>${String(x[1]).padStart(2,"0")}</b><span>${x[0]}</span></div>`).join("")+"</div>"}
+  else if(now<e){w.innerHTML=`<p class="cdmsg">We are live in Jaipur. Day ${Math.min(4,Math.floor((now-s)/864e5)+1)} of 4.</p>`}
+  else w.innerHTML='<p class="cdmsg">Thank you for four unforgettable days in Jaipur.</p>';
+}
+tick();setInterval(tick,1000);
+
+/* Supabase (REST, insert-only for guests) */
+const live=()=>!SUPABASE_URL.includes("YOUR-PROJECT");
+async function insertRow(table,row){
+  const r=await fetch(SUPABASE_URL+"/rest/v1/"+table,{method:"POST",
+    headers:{apikey:SUPABASE_ANON,Authorization:"Bearer "+SUPABASE_ANON,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});
+  if(!r.ok)throw new Error(r.status);
+}
+const nul=v=>(v&&String(v).trim())||null;
+const checkinRow=r=>({reference:r.Reference,full_name:r["Full name"].trim(),email:r.Email.trim().toLowerCase(),phone:nul(r.Mobile),office:nul(r.Office),designation:nul(r.Designation),
+  arrival_flight:nul(r["Arrival flight"]),landing_time:nul(r["Landing time"]),arrival_date:nul(r["Arrival date"]),departure_flight:nul(r["Departure flight"]),id_type:nul(r["ID to carry"]),
+  room:nul(r.Room),diet:nul(r.Diet),special_requests:nul(r["Special requests"]),emergency_name:nul(r["Emergency contact"]),emergency_phone:nul(r["Emergency phone"])});
+
+/* Check-in stepper */
+let step=0;const panes=$$("#form .pane"),dots=$$("#form .steps i"),err=$("#err");
+function show(n){step=n;panes.forEach((p,i)=>p.classList.toggle("on",i===n));dots.forEach((d,i)=>d.classList.toggle("on",i<=n));
+  $("#back").style.visibility=n?"visible":"hidden";$("#next").textContent=n===2?"Complete check-in":"Continue";err.textContent=""}
+function valid(){
+  for(const f of panes[step].querySelectorAll("input,select,textarea")){
+    if(f.required&&(f.type==="checkbox"?!f.checked:!f.value.trim())){f.focus();err.textContent=f.type==="checkbox"?"Please accept to continue.":"Please fill in: "+(f.name||"required field")+".";return false}
+    if(f.type==="email"&&!/^\S+@\S+\.\S+$/.test(f.value)){f.focus();err.textContent="Enter a valid email address.";return false}
+    if(f.type==="tel"&&f.value&&!/^[+\d][\d\s()-]{6,}$/.test(f.value)){f.focus();err.textContent="Enter a valid phone number.";return false}
+  }return true}
+$("#back").onclick=()=>show(step-1);
+let record={};
+$("#next").onclick=async()=>{
+  if(!valid())return;
+  if(step<2)return show(step+1);
+  record={};new FormData($("#form")).forEach((v,k)=>record[k]=v);
+  record.Reference="KJ-"+Math.random().toString(36).slice(2,7).toUpperCase();record.Submitted=new Date().toISOString();
+  if(live()){const nb=$("#next");nb.disabled=true;try{await insertRow("checkins",checkinRow(record))}catch{err.textContent="Could not send. Check your connection and try again.";nb.disabled=false;return}nb.disabled=false}
+  $("#ref").textContent=record.Reference;
+  const pick=["Full name","Arrival date","Landing time","Arrival flight","Room","Diet"];
+  $("#pd").innerHTML=pick.map(k=>`<div><dt>${k.toUpperCase()}</dt><dd></dd></div>`).join("");
+  $$("#pd dd").forEach((dd,i)=>dd.textContent=record[pick[i]]||"-");
+  $("#form").style.display="none";$("#pass").classList.add("show");$("#pass").scrollIntoView({behavior:"smooth",block:"center"});
+};
+$("#again").onclick=()=>{$("#pass").classList.remove("show");$("#form").style.display="";show(0)};
+$("#dl").onclick=()=>{
+  const k=Object.keys(record),csv=k.join(",")+"\n"+k.map(x=>'"'+String(record[x]).replace(/"/g,'""')+'"').join(",");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="keller-jaipur-checkin-"+record.Reference+".csv";a.click();
+};
+
+/* Guest tools: activities + feedback */
+function wire(form,table,build,msg){
+  form.addEventListener("submit",async ev=>{
+    ev.preventDefault();const st=form.querySelector(".err"),btn=form.querySelector("button[type=submit]"),fd=new FormData(form);
+    st.className="err";if(fd.get("website"))return;
+    const row=build(fd);if(row.error){st.textContent=row.error;return}
+    btn.disabled=true;st.textContent="Saving…";
+    try{if(live())await insertRow(table,row);st.textContent=msg+(live()?"":" (demo mode: Supabase not connected yet)");st.classList.add("ok");form.reset()}
+    catch{st.textContent="Could not save. Check your connection and try again."}finally{btn.disabled=false}
+  });
+}
+wire($("#actForm"),"activities",fd=>{
+  const n=(fd.get("name")||"").trim(),e=(fd.get("email")||"").trim().toLowerCase(),c=fd.getAll("c");
+  if(!n)return{error:"Enter your full name."};if(!/^\S+@\S+\.\S+$/.test(e))return{error:"Enter a valid email address."};
+  if(!c.length)return{error:"Pick at least one activity."};return{full_name:n,email:e,choices:c}},"You’re in. See you there!");
+wire($("#fbForm"),"feedback",fd=>{const r=+fd.get("rating");if(!r)return{error:"Pick a rating from 1 to 5."};
+  return{rating:r,best:nul(fd.get("best")),improve:nul(fd.get("improve"))}},"Thank you. Feedback sent.");
+
+/* Nav, progress, reveals, counters */
+const nav=$("#nav"),bar=$("#bar"),links=$$(".nav nav a");
+addEventListener("scroll",()=>{
+  nav.classList.toggle("solid",scrollY>40);
+  const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+"%";
+  let cur="";["itinerary","jaipur","keller","checkin","join"].forEach(id=>{if($("#"+id).getBoundingClientRect().top<innerHeight*.4)cur=id});
+  links.forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+cur));
+},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+$$(".rv").forEach(el=>io.observe(el));
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);
+  const el=e.target,end=+el.dataset.n;let v=0;(function f(){v+=Math.max(.4,end/36);if(v>=end){el.textContent=end;return}el.textContent=Math.floor(v);requestAnimationFrame(f)})()}),{threshold:.6});
+$("#momN").dataset.n=ALL.length;$$("[data-n]").forEach(el=>co.observe(el));
+render();
+</script>
+</body>
+</html>

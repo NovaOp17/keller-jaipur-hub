@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Keller Jaipur | Organiser Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#041633;--navy:#082a5c;--blue:#0f58b8;--yellow:#ffc928;--paper:#f3f6fb;--line:#d8e1ef;--text:#0c1f40;--mute:#5a6b8a;--head:"Archivo",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--body);background:var(--paper);color:var(--text);line-height:1.5}
+  .top{background:var(--ink);color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:4px solid var(--yellow)}
+  .top b{font-family:var(--head);font-weight:900;letter-spacing:.2em}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 22px}
+  button,input{font:inherit}
+  .btn{border:0;border-radius:99px;padding:10px 20px;font-weight:700;cursor:pointer;background:var(--yellow);color:#241a00}
+  .btn.g{background:transparent;color:#fff;border:1.5px solid #ffffff55}
+  .login{max-width:380px;margin:12vh auto;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:30px}
+  .login h1{font-family:var(--head);font-weight:900;margin-bottom:14px}
+  label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+  input{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#f7f9fd}
+  .err{color:#b3261e;font-weight:600;min-height:22px;margin-top:10px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:24px}
+  .c{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px}
+  .c b{display:block;font-family:var(--head);font-size:38px;font-weight:900;line-height:1;color:var(--navy)}
+  .c span{color:var(--mute);font-size:14px}
+  h2{font-family:var(--head);font-weight:900;font-size:22px;margin:30px 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+  .bar i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--yellow));min-width:4px}
+  .bar span:first-child{width:130px;flex:none}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .tools input{max-width:320px}
+  .tw{overflow-x:auto;background:#fff;border:1.5px solid var(--line);border-radius:16px}
+  table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:#eaf0fa;font-family:var(--head);font-size:12px;letter-spacing:.1em;color:var(--mute)}
+  .fb{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+  .fb b{color:var(--blue)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top"><b>KELLER · JAIPUR · ORGANISERS</b><div id="who" hidden><button class="btn g" id="refresh">Refresh</button> <button class="btn g" id="out">Sign out</button></div></div>
+
+<form class="login" id="login">
+  <h1>Organiser sign-in</h1>
+  <label for="em">Email</label><input id="em" type="email" required autocomplete="username">
+  <label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password">
+  <p class="err" id="lerr"></p>
+  <button class="btn" style="margin-top:8px;width:100%">Sign in</button>
+</form>
+
+<div class="wrap" id="app" hidden>
+  <div class="cards" id="cards"></div>
+  <div class="grid" id="charts"></div>
+  <h2>Check-ins</h2>
+  <div class="tools"><input id="q" placeholder="Search name, email, flight, office…"><button class="btn" id="csv">Export CSV</button></div>
+  <div class="tw"><table id="tbl"></table></div>
+  <h2>Feedback</h2><div id="fbs"></div>
+</div>
+
+<script>
+const SUPABASE_URL="https://YOUR-PROJECT.supabase.co";
+const SUPABASE_ANON="YOUR-ANON-PUBLIC-KEY";
+
+const $=s=>document.querySelector(s);
+let token=null,rows=[];
+const api=async(path,opt={})=>{const r=await fetch(SUPABASE_URL+path,{...opt,headers:{apikey:SUPABASE_ANON,Authorization:"Bearer "+(token||SUPABASE_ANON),"Content-Type":"application/json",...(opt.headers||{})}});
+  if(!r.ok)throw new Error(r.status);return r.json()};
+
+$("#login").onsubmit=async e=>{
+  e.preventDefault();$("#lerr").textContent="";
+  try{const d=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:$("#em").value,password:$("#pw").value})});
+    token=d.access_token;await load();$("#login").hidden=true;$("#app").hidden=false;$("#who").hidden=false;$("#pw").value=""}
+  catch{token=null;$("#lerr").textContent="Sign-in failed, or this account is not on the organiser list."}
+};
+$("#out").onclick=()=>{token=null;$("#app").hidden=true;$("#who").hidden=true;$("#login").hidden=false};
+$("#refresh").onclick=()=>load();
+
+function el(t,txt,cls){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function count(arr,key){const m={};arr.forEach(r=>{const v=(typeof key==="function"?key(r):r[key])||"Not given";m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function chart(title,data){const box=el("div",null,"c");box.append(el("h2",title));box.firstChild.style.margin="0 0 8px";box.firstChild.style.fontSize="16px";
+  const max=Math.max(1,...data.map(d=>d[1]));
+  data.forEach(([k,v])=>{const b=el("div",null,"bar"),i=el("i");i.style.width=(v/max*100)+"%";b.append(el("span",k),i,el("span",v));box.append(b)});
+  if(!data.length)box.append(el("p","No data yet.")); $("#charts").append(box)}
+
+async function load(){
+  const [ci,ac,fb]=await Promise.all([
+    api("/rest/v1/checkins?select=*&order=created_at.desc"),
+    api("/rest/v1/activities?select=*&order=created_at.desc"),
+    api("/rest/v1/feedback?select=*&order=created_at.desc")]);
+  const seen=new Set();rows=ci.filter(r=>!seen.has(r.email)&&seen.add(r.email));   // latest per email
+  const avg=fb.length?(fb.reduce((a,b)=>a+b.rating,0)/fb.length).toFixed(1):"-";
+  $("#cards").replaceChildren(...[[rows.length,"Guests checked in"],[ac.length,"Activity sign-ups"],[fb.length,"Feedback responses"],[avg,"Average rating (of 5)"]]
+    .map(([n,l])=>{const d=el("div",null,"c");d.append(el("b",n),el("span",l));return d}));
+  $("#charts").replaceChildren();
+  chart("Arrival date",count(rows,"arrival_date"));
+  chart("Room preference",count(rows,"room"));
+  chart("Meal preference",count(rows,"diet"));
+  chart("Photo ID to carry",count(rows,"id_type"));
+  chart("Activity interest",count(ac.flatMap(a=>a.choices.map(c=>({c}))),"c"));
+  chart("Landing hour",count(rows,r=>r.landing_time?r.landing_time.slice(0,2)+":00":null).sort());
+  draw();
+  $("#fbs").replaceChildren(...fb.slice(0,30).map(f=>{const d=el("div",null,"fb");d.append(el("b","★ "+f.rating),el("p","Best: "+(f.best||"-")),el("p","Improve: "+(f.improve||"-")));return d}));
+}
+const COLS=["created_at","reference","full_name","email","phone","office","arrival_date","landing_time","arrival_flight","departure_flight","room","diet","id_type","special_requests","emergency_name","emergency_phone"];
+function draw(){
+  const q=$("#q").value.toLowerCase(),list=rows.filter(r=>!q||COLS.some(c=>String(r[c]||"").toLowerCase().includes(q)));
+  const t=$("#tbl");t.replaceChildren();const h=el("tr");COLS.forEach(c=>h.append(el("th",c.replace(/_/g," ").toUpperCase())));t.append(h);
+  list.forEach(r=>{const tr=el("tr");COLS.forEach(c=>tr.append(el("td",c==="created_at"?new Date(r[c]).toLocaleString():(r[c]||""))));t.append(tr)});
+}
+$("#q").oninput=draw;
+$("#csv").onclick=()=>{
+  const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"',csv=[COLS.join(",")].concat(rows.map(r=>COLS.map(c=>esc(r[c])).join(","))).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="keller-jaipur-checkins.csv";a.click()};
+</script>
+</body>
+</html>
