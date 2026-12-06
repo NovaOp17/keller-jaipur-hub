@@ -53,6 +53,7 @@
 </form>
 
 <div class="wrap" id="app" hidden>
+  <p class="err" id="aerr"></p>
   <div class="cards" id="cards"></div>
   <div class="grid" id="charts"></div>
   <h2>Check-ins</h2>
@@ -66,28 +67,46 @@ const SUPABASE_URL="https://rlwctsntaqnvradbfjmi.supabase.co";
 const SUPABASE_ANON="sb_publishable_kfZXWJAyHGx1kt_B9UmWJA_TpwQ9TJE";
 
 const $=s=>document.querySelector(s);
-let token=null,rows=[],sess=null;
+let token=null,rows=[],sess=null,renewing=null,leaving=false;
 /* Session is kept in this browser so a page refresh does not sign the organiser out.
-   Access tokens are renewed automatically with the refresh token. Sign out clears it. */
+   Access tokens are renewed automatically with the refresh token.
+   Only a real auth failure (401/403) or the Sign out button ends the session;
+   network errors and requests cut off by a page reload never do. */
 const SKEY="kj_admin_session";
 const saveS=s=>{try{localStorage.setItem(SKEY,JSON.stringify(s))}catch{}};
 const readS=()=>{try{return JSON.parse(localStorage.getItem(SKEY))}catch{return null}};
 const clearS=()=>{try{localStorage.removeItem(SKEY)}catch{}};
+addEventListener("pagehide",()=>{leaving=true});
+class AuthError extends Error{}
 const raw=(path,opt={},bearer)=>fetch(SUPABASE_URL+path,{...opt,headers:{apikey:SUPABASE_ANON,Authorization:"Bearer "+(bearer||SUPABASE_ANON),"Content-Type":"application/json",...(opt.headers||{})}});
 function keep(d){sess={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at||Math.floor(Date.now()/1000)+(d.expires_in||3600)};token=sess.access_token;saveS(sess)}
-async function renew(){
-  if(!sess||!sess.refresh_token)throw new Error("no session");
-  const r=await raw("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:sess.refresh_token})});
-  if(!r.ok)throw new Error(r.status);keep(await r.json());
+function renew(){                       // one renewal at a time, shared by parallel requests
+  if(!renewing)renewing=(async()=>{
+    if(!sess||!sess.refresh_token)throw new AuthError("no session");
+    const r=await raw("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:sess.refresh_token})});
+    if(r.status>=400&&r.status<500)throw new AuthError(r.status);
+    if(!r.ok)throw new Error(r.status);
+    keep(await r.json());
+  })().finally(()=>{renewing=null});
+  return renewing;
 }
 const api=async(path,opt={})=>{
   if(sess&&sess.expires_at-60<Date.now()/1000)await renew();
   let r=await raw(path,opt,token);
-  if(r.status===401&&sess){await renew();r=await raw(path,opt,token)}
+  if((r.status===401||r.status===403)&&sess){await renew();r=await raw(path,opt,token)}
+  if(r.status===401||r.status===403)throw new AuthError(r.status);
   if(!r.ok)throw new Error(r.status);return r.json()};
 function showApp(on){$("#login").hidden=on;$("#app").hidden=!on;$("#who").hidden=!on}
-function signOut(){const t=token;sess=null;token=null;clearS();showApp(false);
-  if(t)raw("/auth/v1/logout?scope=local",{method:"POST"},t).catch(()=>{})}
+function endSession(msg){sess=null;token=null;clearS();showApp(false);$("#lerr").textContent=msg||""}
+function signOut(){const t=token;endSession();if(t)raw("/auth/v1/logout?scope=local",{method:"POST"},t).catch(()=>{})}
+async function reload(){
+  try{await load();$("#aerr").textContent=""}
+  catch(e){
+    if(leaving)return;                  // page is reloading: ignore cut-off requests
+    if(e instanceof AuthError)return endSession("Your session ended. Please sign in again.");
+    $("#aerr").textContent="Could not reach the server. Check your connection and press Refresh.";
+  }
+}
 
 $("#login").onsubmit=async e=>{
   e.preventDefault();$("#lerr").textContent="";
@@ -96,7 +115,7 @@ $("#login").onsubmit=async e=>{
   catch{sess=null;token=null;clearS();$("#lerr").textContent="Sign-in failed, or this account is not on the organiser list."}
 };
 $("#out").onclick=signOut;
-$("#refresh").onclick=()=>load().catch(signOut);
+$("#refresh").onclick=()=>reload();
 
 function el(t,txt,cls){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
 function count(arr,key){const m={};arr.forEach(r=>{const v=(typeof key==="function"?key(r):r[key])||"Not given";m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
@@ -135,8 +154,8 @@ $("#csv").onclick=()=>{
   const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"',csv=[COLS.join(",")].concat(rows.map(r=>COLS.map(c=>esc(r[c])).join(","))).join("\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="keller-jaipur-checkins.csv";a.click()};
 // Restore a saved session on page load
-(async()=>{sess=readS();if(!sess||!sess.access_token)return;token=sess.access_token;
-  try{await load();showApp(true)}catch{signOut()}})();
+(()=>{sess=readS();if(!sess||!sess.access_token)return;token=sess.access_token;
+  showApp(true);reload()})();
 </script>
 </body>
 </html>
