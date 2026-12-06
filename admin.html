@@ -66,18 +66,37 @@ const SUPABASE_URL="https://rlwctsntaqnvradbfjmi.supabase.co";
 const SUPABASE_ANON="sb_publishable_kfZXWJAyHGx1kt_B9UmWJA_TpwQ9TJE";
 
 const $=s=>document.querySelector(s);
-let token=null,rows=[];
-const api=async(path,opt={})=>{const r=await fetch(SUPABASE_URL+path,{...opt,headers:{apikey:SUPABASE_ANON,Authorization:"Bearer "+(token||SUPABASE_ANON),"Content-Type":"application/json",...(opt.headers||{})}});
+let token=null,rows=[],sess=null;
+/* Session is kept in this browser so a page refresh does not sign the organiser out.
+   Access tokens are renewed automatically with the refresh token. Sign out clears it. */
+const SKEY="kj_admin_session";
+const saveS=s=>{try{localStorage.setItem(SKEY,JSON.stringify(s))}catch{}};
+const readS=()=>{try{return JSON.parse(localStorage.getItem(SKEY))}catch{return null}};
+const clearS=()=>{try{localStorage.removeItem(SKEY)}catch{}};
+const raw=(path,opt={},bearer)=>fetch(SUPABASE_URL+path,{...opt,headers:{apikey:SUPABASE_ANON,Authorization:"Bearer "+(bearer||SUPABASE_ANON),"Content-Type":"application/json",...(opt.headers||{})}});
+function keep(d){sess={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at||Math.floor(Date.now()/1000)+(d.expires_in||3600)};token=sess.access_token;saveS(sess)}
+async function renew(){
+  if(!sess||!sess.refresh_token)throw new Error("no session");
+  const r=await raw("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:sess.refresh_token})});
+  if(!r.ok)throw new Error(r.status);keep(await r.json());
+}
+const api=async(path,opt={})=>{
+  if(sess&&sess.expires_at-60<Date.now()/1000)await renew();
+  let r=await raw(path,opt,token);
+  if(r.status===401&&sess){await renew();r=await raw(path,opt,token)}
   if(!r.ok)throw new Error(r.status);return r.json()};
+function showApp(on){$("#login").hidden=on;$("#app").hidden=!on;$("#who").hidden=!on}
+function signOut(){const t=token;sess=null;token=null;clearS();showApp(false);
+  if(t)raw("/auth/v1/logout?scope=local",{method:"POST"},t).catch(()=>{})}
 
 $("#login").onsubmit=async e=>{
   e.preventDefault();$("#lerr").textContent="";
-  try{const d=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:$("#em").value,password:$("#pw").value})});
-    token=d.access_token;await load();$("#login").hidden=true;$("#app").hidden=false;$("#who").hidden=false;$("#pw").value=""}
-  catch{token=null;$("#lerr").textContent="Sign-in failed, or this account is not on the organiser list."}
+  try{const r=await raw("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:$("#em").value,password:$("#pw").value})});
+    if(!r.ok)throw new Error(r.status);keep(await r.json());await load();showApp(true);$("#pw").value=""}
+  catch{sess=null;token=null;clearS();$("#lerr").textContent="Sign-in failed, or this account is not on the organiser list."}
 };
-$("#out").onclick=()=>{token=null;$("#app").hidden=true;$("#who").hidden=true;$("#login").hidden=false};
-$("#refresh").onclick=()=>load();
+$("#out").onclick=signOut;
+$("#refresh").onclick=()=>load().catch(signOut);
 
 function el(t,txt,cls){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
 function count(arr,key){const m={};arr.forEach(r=>{const v=(typeof key==="function"?key(r):r[key])||"Not given";m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
@@ -115,6 +134,9 @@ $("#q").oninput=draw;
 $("#csv").onclick=()=>{
   const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"',csv=[COLS.join(",")].concat(rows.map(r=>COLS.map(c=>esc(r[c])).join(","))).join("\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="keller-jaipur-checkins.csv";a.click()};
+// Restore a saved session on page load
+(async()=>{sess=readS();if(!sess||!sess.access_token)return;token=sess.access_token;
+  try{await load();showApp(true)}catch{signOut()}})();
 </script>
 </body>
 </html>
